@@ -33,12 +33,27 @@ jobs:
         with:
           gradle-version: '8.13'
 
+      - name: Run unit tests
+        run: gradle testDebugUnitTest
+
       - name: Assemble debug APK
         run: gradle assembleDebug
 
-      - name: Upload debug APK
+      - name: Verify APK and calculate checksum
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="$(find app/build/outputs/apk/debug -maxdepth 1 -name '*.apk' -print -quit)"
+          test -n "$APK"
+          test -s "$APK"
+          sha256sum "$APK" | tee app/build/outputs/apk/debug/SHA256SUMS.txt
+          unzip -t "$APK" | tail -n 2
+
+      - name: Upload debug APK and checksum
         uses: actions/upload-artifact@v4
         with:
           name: tazakhabar-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            app/build/outputs/apk/debug/SHA256SUMS.txt
           if-no-files-found: error
