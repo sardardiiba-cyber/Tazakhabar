@@ -1,5 +1,9 @@
 name: Android build
 
+concurrency:
+  group: tazakhabar-android-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: [reconstruction]
