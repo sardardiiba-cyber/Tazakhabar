@@ -150,3 +150,20 @@ Manifest باینری با parser سازگار با ساختار AXML خواند
 ## 14. وضعیت CI و علت شکست اولیه
 
 GitHub Actions فعال است و دو اجرای اولیهٔ workflow ثبت شده‌اند. هر دو پیش از اجرای Gradle در مرحلهٔ `android-actions/setup-android` شکست خورده‌اند. لاگ اجرای دوم نشان می‌دهد action تلاش کرده بستهٔ قدیمی SDK با نام `tools` را نصب کند، اما SDK Manager پاسخ `Failed to find package 'tools'` داده است. بنابراین این شکست هنوز نتیجهٔ compile یا خطای Kotlin نیست و هیچ APKای تولید نشده است. Workflow برای حذف درخواست بستهٔ منسوخ اصلاح می‌شود و سپس باید اجرای تازه بررسی شود.
+
+## 15. ماتریس تکمیلی قابلیت‌ها و داده‌های محلی
+
+استخراج نام‌های کامل فضای نام اختصاصی `com.khorasannews` از رشته‌های DEX، علاوه بر مدل‌های شبکه، موجودیت‌های Room را نیز آشکار کرد. مواردی مانند `ChatEntity`، `ChatMessageEntity`، `BlockedChatUserEntity`، `IsBookmarkedPostEntity`، `IsLikedPostEntity`، `ProfileEntity`، `WeatherCityEntity`، `WeatherDailyForecastEntity`، `WeatherHourlyForecastEntity` و `TileEntity` در بسته دیده شدند. این موضوع وجود مدل‌های دادهٔ محلی برای چند دامنه را پشتیبانی می‌کند، اما سیاست cache و رفتار offline را ثابت نمی‌کند.
+
+مدل‌های دیگری که در استخراج تکمیلی دیده شدند:
+- کاشی/دسته: `TileResponse`, `TileSortResponse`, `TileSubCatResponse`
+- رسانهٔ خبر: `PostGalleryResponse`, `PostMediaAlbumResponse`, `PostBannerResponse`, `PostCarouselResponse`, `PostCarouselsResponse`
+- تعامل خبر: `PostPollResponse`, `PostQuestionResponse`, `PostOptionResponse`, `SyncLikeResponse`, `SyncBookmarkResponse`
+- چت: `ChatResponse`, `MuteChatBody`, `LeaveChatBody`, `CreateChatBody`, `BlockChatUserBody`, `UnBlockChatUserBody`, `SendChatMessageBody`
+- احراز هویت: `RefreshTokenResponse`, `SendOtpResponse`
+- تنظیمات: `NotifyTopicResponse`, `PopupAdsResponse`, `GlobalConfigResponse`, `ProfileLevelResponse`
+
+ماتریس تفصیلی و درجهٔ اطمینان در فایل `docs/FEATURE_MATRIX.md` ثبت شده است.
+
+## 16. محدودیت ابزار و وضعیت رمزگشایی منابع
+در محیط فعلی `adb`، `emulator`، `aapt`، `aapt2`، `apkanalyzer`، `apktool` و Gradle محلی یافت نشدند. بسته‌های Python متداول تحلیل APK نیز نصب نیستند. دسترسی شبکهٔ محیط کانتینر برای دریافت ابزار از GitHub برقرار نشد (حل نام دامنه ناموفق بود). بنابراین در این نوبت `resources.arsc` رمزگشایی نشده و نصب/اجرای APK مرجع هم ممکن نشد. این محدودیت به‌عنوان کار باز ثبت می‌شود، نه نتیجهٔ منفی دربارهٔ محتوای APK.
