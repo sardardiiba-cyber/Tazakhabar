@@ -100,3 +100,53 @@ SHA-256 ثبت‌شده برای فایل مرجع: `0849ecd7056159256de932bcd5c
 3. تکمیل مدل دامنه و قراردادهای repository.
 4. پیاده‌سازی تدریجی صفحه‌ها و اتصال منابع دادهٔ جایگزین.
 5. ساخت APK و اجرای آزمون‌های نصب، پیمایش، پایداری و آفلاین.
+
+
+## 11. رمزگشایی AndroidManifest.xml
+
+Manifest باینری با parser سازگار با ساختار AXML خوانده شد. این بخش اکنون شواهد مستقیم‌تری از اجزای اعلام‌شدهٔ برنامه ارائه می‌کند.
+
+### مشخصات نسخه
+- package: `com.khorasannews.latestnews`
+- versionName: `10.4.1`
+- versionCode: `40500615`
+- minSdkVersion: `23`
+- targetSdkVersion: `36`
+- compileSdkVersion: `36`
+
+### اجزای اصلی برنامه
+- Application class: `com.khorasannews.latestnews.LatestNewsApplication`
+- Launcher Activity: `com.khorasannews.latestnews.ui.MainActivity`
+- Activity اصلی در حالت portrait ثبت شده است.
+- برای MainActivity فیلترهای `MAIN/LAUNCHER` و `VIEW` تعریف شده‌اند.
+- deep linkهای وب با schemeهای HTTP و HTTPS و hostهای `akharinkhabar.ir` و `www.akharinkhasbar.ir` در Manifest ثبت شده‌اند. توجه: مقدار دوم دقیقاً به همین شکل در APK وجود دارد و ممکن است اشتباه تایپی باشد؛ نباید بدون آزمون آن را اصلاح‌شده فرض کرد.
+- FileProvider با authority برابر `com.khorasannews.latestnews.provider` ثبت شده است.
+
+### سرویس‌ها و گیرنده‌های مهم
+- `com.khorasannews.latestnews.notification.FirebaseService` برای پیام‌های Firebase.
+- `com.khorasannews.core.music.player.service.MusicPlayerService` با foregroundServiceType رسانه و action مربوط به Media3 SessionService.
+- `com.khorasannews.core.otp.listener.OtpListenerReceiver` برای SMS Retriever.
+- اجزای دیگر Firebase، WorkManager، Room و SDKهای ثالث نیز در Manifest ثبت شده‌اند.
+
+### مجوزهای مشاهده‌شده
+`INTERNET`, `POST_NOTIFICATIONS`, `READ_PHONE_STATE`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `ACCESS_NETWORK_STATE`, `WAKE_LOCK`, `ACCESS_WIFI_STATE`, `CHANGE_WIFI_STATE`, `RECEIVE_BOOT_COMPLETED` و چند مجوز مرتبط با Google Play Services/تبلیغات/Firebase.
+
+وجود مجوز در Manifest الزاماً به معنی درخواست runtime یا استفادهٔ قطعی در همهٔ دستگاه‌ها نیست. همچنین مجوزهایی مانند `READ_PHONE_STATE` باید در بازسازی مستقل از نظر ضرورت و حداقل‌سازی دوباره ارزیابی شوند.
+
+### تنظیمات امنیتی قابل توجه
+- `allowBackup=false`
+- `usesCleartextTraffic=true`
+- networkSecurityConfig به یک resource اشاره می‌کند که هنوز decode نشده است.
+- `MainActivity` و چند سرویس/گیرنده exported هستند؛ امنیت مسیرهای ورودی و کنترل مجوزها باید در مرحلهٔ پیاده‌سازی مستقل بررسی شود.
+
+## 12. بازبینی منابع تصویری
+
+از میان منابع تصویری با ابعاد قابل‌توجه، 189 تصویر غیر-nine-patch در contact sheet بررسی بصری شدند. مجموعه شامل آیکون‌های پخش/توقف/بعدی/قبلی، کنترل‌های رسانه، چند آیکون عمومی و تکرارهایی از نشان/لوگوی تصویری برنامه است. به‌دلیل نام‌گذاری مبهم فایل‌ها و نبود نگاشت resource ID به نام resource، هنوز نمی‌توان همهٔ تصاویر را به صفحه یا قابلیت مشخصی نسبت داد. تصاویر کتابخانه‌های ثالث نیز در همین مجموعه وجود دارند.
+
+## 13. وضعیت ابزارهای decode منابع
+
+تلاش برای نصب Androguard در محیط تحلیل به‌دلیل نبود دسترسی شبکهٔ بستهٔ پایتون ناموفق بود. بنابراین Manifest با parser اختصاصی AXML خوانده شد، اما `resources.arsc` هنوز به‌طور کامل decode نشده است. متن‌های رابط، نام resourceها و mapping شناسه‌های آیکون به صفحه‌ها همچنان باز هستند.
+
+## 14. وضعیت CI و علت شکست اولیه
+
+GitHub Actions فعال است و دو اجرای اولیهٔ workflow ثبت شده‌اند. هر دو پیش از اجرای Gradle در مرحلهٔ `android-actions/setup-android` شکست خورده‌اند. لاگ اجرای دوم نشان می‌دهد action تلاش کرده بستهٔ قدیمی SDK با نام `tools` را نصب کند، اما SDK Manager پاسخ `Failed to find package 'tools'` داده است. بنابراین این شکست هنوز نتیجهٔ compile یا خطای Kotlin نیست و هیچ APKای تولید نشده است. Workflow برای حذف درخواست بستهٔ منسوخ اصلاح می‌شود و سپس باید اجرای تازه بررسی شود.
