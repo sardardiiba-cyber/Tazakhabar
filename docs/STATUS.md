@@ -26,3 +26,17 @@
 
 ## شاخهٔ کاری
 `reconstruction`
+
+
+## آخرین نتیجهٔ ساخت (26 دسامبر 2026)
+
+- اجرای GitHub Actions با شناسهٔ `52024613232` با وضعیت `success` پایان یافت.
+- مرحله‌های Android SDK، نصب platform/build-tools، راه‌اندازی Gradle، `assembleDebug` و بارگذاری artifact همگی موفق بودند.
+- artifact با نام `tazakhabar-debug-apk` و شناسهٔ `17942021180` دریافت و بررسی ساختاری شد.
+- APK خروجی: `app-debug.apk`، اندازهٔ 17,490,618 بایت (حدود 16.7 MiB).
+- SHA-256: `3940a220978b7de51ff6f2fb110da5a49879aeb69e8aee21b485c00cefb4212e`
+- آزمون ZIP و خواندن Manifest باینری موفق بود؛ DEXهای متعدد و کتابخانه‌های native برای چهار ABI در بسته موجودند.
+- این بررسی فقط سلامت ساختار بسته را تأیید می‌کند؛ نصب روی دستگاه واقعی/شبیه‌ساز و آزمون UI/runtime هنوز انجام نشده است.
+- این APK صرفاً build آزمایشی اسکلت فعلی است و بازسازی کامل برنامهٔ مرجع محسوب نمی‌شود.
+
+اجرای موفق: https://github.com/sardardiiba-cyber/Tazakhabar/actions/runs/52024613232
