@@ -17,6 +17,12 @@ class NewsFilterTest {
         assertEquals(emptyList<NewsItem>(), filterNews(demoNews, "فناوری", "ورزشی"))
     }
 
+    @Test fun savedIdsRoundTripAndIgnoreBlankLines() {
+        val ids = setOf("n3", "n1", "n2")
+        assertEquals(ids, decodeSavedIds(encodeSavedIds(ids)))
+        assertEquals(setOf("n1", "n2"), decodeSavedIds("n1\\n\\n n2 "))
+    }
+
     @Test fun queryIsTrimmed() {
         assertEquals(listOf("n3"), filterNews(demoNews, "  ورزش  ", null).map { it.id })
     }
