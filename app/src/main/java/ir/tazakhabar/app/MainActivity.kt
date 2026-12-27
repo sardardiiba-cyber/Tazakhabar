@@ -1,6 +1,7 @@
 package ir.tazakhabar.app
 
 import android.os.Bundle
+import android.content.Context
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
@@ -20,6 +21,7 @@ import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -41,10 +43,19 @@ private val canvas = androidx.compose.ui.graphics.Color(0xFFF5F6F8)
 
 @Composable
 private fun TazakhabarApp() {
+    val context = LocalContext.current
     var selectedTab by remember { mutableIntStateOf(0) }
     var search by remember { mutableStateOf("") }
     var selectedCategory by remember { mutableStateOf<String?>(null) }
-    var savedIds by remember { mutableStateOf(setOf<String>()) }
+    var savedIds by remember(context) {
+        mutableStateOf(decodeSavedIds(context.getSharedPreferences("tazakhabar", Context.MODE_PRIVATE).getString("saved_news_ids", "").orEmpty()))
+    }
+    fun toggleSaved(id: String) {
+        val updated = if (id in savedIds) savedIds - id else savedIds + id
+        savedIds = updated
+        context.getSharedPreferences("tazakhabar", Context.MODE_PRIVATE)
+            .edit().putString("saved_news_ids", encodeSavedIds(updated)).apply()
+    }
     var openedArticle by remember { mutableStateOf<NewsItem?>(null) }
 
     val categories = listOf("همه", "سیاسی", "اقتصادی", "ورزشی", "فناوری", "بین‌الملل")
@@ -97,7 +108,7 @@ private fun TazakhabarApp() {
             ) { padding ->
                 if (openedArticle != null) {
                     ArticlePreview(openedArticle!!, onBack = { openedArticle = null }, isSaved = openedArticle!!.id in savedIds, onSave = {
-                        savedIds = if (openedArticle!!.id in savedIds) savedIds - openedArticle!!.id else savedIds + openedArticle!!.id
+                        toggleSaved(openedArticle!!.id)
                     }, modifier = Modifier.padding(padding))
                 } else {
                     LazyColumn(
@@ -155,7 +166,7 @@ private fun TazakhabarApp() {
                         } else {
                             items(visibleItems, key = { it.id }) { news ->
                                 NewsCard(news, isSaved = news.id in savedIds, onSave = {
-                                    savedIds = if (news.id in savedIds) savedIds - news.id else savedIds + news.id
+                                    toggleSaved(news.id)
                                 }, onOpen = { openedArticle = news })
                             }
                         }
