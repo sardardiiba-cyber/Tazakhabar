@@ -28,3 +28,9 @@ val demoNews = listOf(
     NewsItem("n4", "فناوری", "فناوری‌های تازه و مسیر آیندهٔ نوآوری", "مروری کوتاه بر خبرهای فناوری و دستاوردهای جدید.", "۱ ساعت پیش"),
     NewsItem("n5", "بین‌الملل", "مرور رویدادهای مهم در جهان", "چکیده‌ای نمونه از تحولات بین‌المللی.", "۲ ساعت پیش")
 )
+
+
+/** Stable, version-agnostic serialization for locally saved article identifiers. */
+fun encodeSavedIds(ids: Set<String>): String = ids.sorted().joinToString("\\n")
+
+fun decodeSavedIds(value: String): Set<String> = value.lineSequence().map { it.trim() }.filter { it.isNotEmpty() }.toSet()
