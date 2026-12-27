@@ -20,7 +20,7 @@ class NewsFilterTest {
     @Test fun savedIdsRoundTripAndIgnoreBlankLines() {
         val ids = setOf("n3", "n1", "n2")
         assertEquals(ids, decodeSavedIds(encodeSavedIds(ids)))
-        assertEquals(setOf("n1", "n2"), decodeSavedIds("n1\\n\\n n2 "))
+        assertEquals(setOf("n1", "n2"), decodeSavedIds(listOf("n1", "", " n2 ").joinToString(10.toChar().toString())))
     }
 
     @Test fun queryIsTrimmed() {
