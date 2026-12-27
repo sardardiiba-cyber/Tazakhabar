@@ -31,6 +31,6 @@ val demoNews = listOf(
 
 
 /** Stable, version-agnostic serialization for locally saved article identifiers. */
-fun encodeSavedIds(ids: Set<String>): String = ids.sorted().joinToString("\\n")
+fun encodeSavedIds(ids: Set<String>): String = ids.sorted().joinToString("\n")
 
 fun decodeSavedIds(value: String): Set<String> = value.lineSequence().map { it.trim() }.filter { it.isNotEmpty() }.toSet()
