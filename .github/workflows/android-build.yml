@@ -38,10 +38,10 @@ jobs:
           gradle-version: '8.13'
 
       - name: Run unit tests
-        run: gradle testDebugUnitTest
+        run: gradle testDebugUnitTest --no-daemon --max-workers=2
 
       - name: Assemble debug APK
-        run: gradle assembleDebug
+        run: gradle assembleDebug --no-daemon --max-workers=2
 
       - name: Verify APK and calculate checksum
         shell: bash
